@@ -6,9 +6,9 @@ Here are some installation notes. This is definitely a work in progress, and wil
 
 This is what I use, and, at this point, what I can confidently write some documentation for.
 
-You'll need root access to a server running one of the above distros, with a current version of httpd (Apache 2.4) installed and enabled.
+You'll need sudo privileges a server running one of the above distros, with a current version of **httpd** (Apache 2.4) installed and enabled.
 
-If mod_perl isn't already installed and enabled on your server, there's a quick and easy package for that.
+If **mod_perl** isn't already installed and enabled on your server, there's a quick and easy package for that.
 
 Install this repository first:
 
