@@ -1,6 +1,6 @@
 Shim would probably be perfectly happy in other environments, but it is developed around Apache/mod_perl.
 
-Here are some installation notes. This is definitely a work in progress, and will be continually edited and appended to.
+Here are some installation notes. This is definitely a work in progress, and will be continuously edited.
 
 ### CentOS/Fedora/SciLi/RHEL
 
