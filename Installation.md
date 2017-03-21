@@ -22,15 +22,21 @@ Then, mod_perl:
 
 ### Perl Modules
 
-A good CPAN client comes in handy here. I love cpanminus, which you can install via the cpan utility or as a binary:
+A good CPAN client comes in handy here. I love **cpanminus**, which you can install via the **cpan** utility or as a binary. The command line utitlity is **cpanm**.
 
 `sudo yum install -y perl-App-cpanminus`
 
-Shim only depends on three modules (which in turn have their own dependencies, which cpanm will resolve):
+Shim only depends on three modules (which in turn have their own dependencies, but cpanm will resolve them):
 
 - HTML::Mason
 - Text::Markdown
 - DateTime
+
+Installation is as simple as:
+
+`sudo cpanm HTML::Mason`
+
+etc.
 
 ### Server Configuration
 
