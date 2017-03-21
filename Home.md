@@ -1,1 +1,3 @@
-Welcome to the shim wiki!
+Welcome to the Shim wiki.
+
+See the installation page.
