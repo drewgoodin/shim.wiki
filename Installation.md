@@ -1,10 +1,8 @@
-##Installation##
-
 Shim would probably be perfectly happy in other environments, but it is developed around Apache/mod_perl.
 
 Here are some installation notes. This is definitely a work in progress, and will be continually edited and appended to.
 
-###CentOS/Fedora/SciLi/RHEL##
+### CentOS/Fedora/SciLi/RHEL
 
 This is what I use, and, at this point, what I can confidently write some documentation for.
 
@@ -22,7 +20,7 @@ Then, mod_perl:
 
 `sudo yum install -y mod_perl`
 
-###Perl Modules###
+### Perl Modules
 
 A good CPAN client comes in handy here. I love cpanminus, which you can install via the cpan utility or as a binary:
 
@@ -34,6 +32,6 @@ Shim only depends on three modules (which in turn have their own dependencies, w
 - Text::Markdown
 - DateTime
 
-###Server Configuration###
+### Server Configuration
 
 
