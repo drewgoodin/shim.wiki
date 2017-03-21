@@ -106,6 +106,16 @@ Restart Apache:
 
 `sudo systemctl restart httpd`
 
+### File Permissions 
+
+Whichever group httpd runs as on your server (by default, 'apache') will need some write permissions to create, edit, and delete posts. Change into the Shim directory, and then:
+
+`sudo chown [site admin's username]:[httpd group name] nowrap/posts/`
+`sudo chown [site admin's username]:[httpd group name] nowrap/posts/*`
+`sudo chown [site admin's username]:[httpd group name] nowrap/tags`
+
+The above assumes 664 permissions on all files and 775 permissions on all directories (under Shim). Don't worry about making files executable; the PerlHandler directive ensures Mason runs everything as a script.
+
 `
 
 
