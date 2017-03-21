@@ -4,7 +4,7 @@ Here are some installation notes. This is definitely a work in progress, and wil
 
 ### CentOS/Fedora/SciLi/RHEL
 
-This is what I use, and, at this point, what I can confidently write some documentation for.
+This is what I'm most familiar with, and, at this point, what I can confidently write some documentation for.
 
 You'll need sudo privileges a server running one of the above distros, with a current version of **httpd** (Apache 2.4) installed and enabled.
 
@@ -40,6 +40,38 @@ Module installation is as simple as:
 
 etc.
 
-### Server Configuration
+### Shim Installation and Server Configuration
+
+This documentation assumes that your site's document root and Shim's document root are the same, i.e. your site's index page is your blog. If you want Shim to be in a subdirectory like http://example.com/blog, the appropriate changes should be made to your Apache config file.
+
+We'll use a separate config file with a VirtualHost directive. If you're hosting a single site and want to configure everything in httpd.conf, just remove the VirtualHost lines from the following.
+
+```
+<VirtualHost *:80>
+
+ServerName usewarnings.com  
+ServerAdmin drew@usewarnings.com  
+PerlModule HTML::Mason::ApacheHandler  
+PerlSetVar  MasonCompRoot    /home/k/www/html/usewarnings/shim  
+PerlSetVar  MasonDataDir     /etc/httpd/mason/shim  
+DocumentRoot "/home/k/www/html/usewarnings/shim"  
+ErrorDocument 500 /error.html  
+
+SetHandler perl-script  
+PerlHandler HTML::Mason::ApacheHandler  
+
+<Directory /home/k/www/html/usewarnings/shim>  
+AllowOverride None  
+Require all granted  
+</Directory>  
+
+<Directory /home/k/www/html/usewarnings/shim/Shim>  
+AllowOverride None  
+Require all denied  
+</Directory>  
+
+</VirtualHost>
+
+
 
 
