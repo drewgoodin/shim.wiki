@@ -102,10 +102,6 @@ The htpasswd line above creates an authorized user for creating and managing con
 
 ***important: make sure Apache's MimeMagic feature is not in use, as least for your Shim virtual host. This module guesses how web files should be handled based on their contents. We want everything to be handled as a Mason script.***
 
-Restart Apache:
-
-`sudo systemctl restart httpd`
-
 ### File Permissions 
 
 Whichever group httpd runs as on your server (by default, 'apache') will need some write permissions to create, edit, and delete posts. Change into the Shim directory, and then:
@@ -116,7 +112,9 @@ Whichever group httpd runs as on your server (by default, 'apache') will need so
 
 The above assumes 664 permissions on all files and 775 permissions on all directories (under Shim). Don't worry about making files executable; the PerlHandler directive ensures Mason runs everything as a script.
 
-`
+Restart Apache:
+
+`sudo systemctl restart httpd`
 
 
 
