@@ -24,6 +24,8 @@ Then, mod_perl:
 
 A good CPAN client comes in handy here. I love **cpanminus**, which you can install via the **cpan** utility or as a binary. The command line utitlity is **cpanm**.
 
+For the binary:
+
 `sudo yum install -y perl-App-cpanminus`
 
 Shim only depends on three modules (which in turn have their own dependencies, but cpanm will resolve them):
@@ -32,7 +34,7 @@ Shim only depends on three modules (which in turn have their own dependencies, b
 - Text::Markdown
 - DateTime
 
-Installation is as simple as:
+Module installation is as simple as:
 
 `sudo cpanm HTML::Mason`
 
