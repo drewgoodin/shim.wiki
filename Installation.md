@@ -42,10 +42,21 @@ etc.
 
 ### Shim Installation and Server Configuration
 
-This documentation assumes that your site's document root and Shim's document root are the same, i.e. your site's index page is your blog. If you want Shim to be in a subdirectory like http://example.com/blog, the appropriate changes should be made to your Apache config file.
+Installation of the source can be done simply by cloning the master Shim branch into whichever directory you're using to host web files.
 
-We'll use a separate config file with a VirtualHost directive. If you're hosting a single site and want to configure everything in httpd.conf, just remove the VirtualHost lines from the following.
+`git clone --single-branch http://github.com/goodind1/Shim`
 
+This example assumes that your site's document root and Shim's document root (i.e. MasonCompRoot; see below) are the same. If you want Shim to be in a subdirectory like http://example.com/blog, the appropriate changes should be made to your Apache config file.
+
+This example use a separate config file with a VirtualHost directive, to be placed in the /httpd.conf.d directory. Make sure your main Apache config file contains the following line, and that your Shim config file is of the form "*.conf":
+
+`Include conf.modules.d/*.conf`
+
+If you're hosting a single site and just want to configure everything in /etc/httpd/conf/httpd.conf, simply remove the VirtualHost lines from the following.
+
+Here is the config file from my own site.
+
+**/etc/httpd/conf.d/usewarnings.conf**  
 ```
 <VirtualHost *:80>
 
@@ -70,7 +81,32 @@ AllowOverride None
 Require all denied  
 </Directory>  
 
+<Directory /home/k/www/html/usewarnings/shim/logged-in>  
+AuthType Basic  
+AuthName Owner   
+AuthUserFile /usr/local/etc/shim/.userdb  
+Require valid-user   
+</Directory>  
+
 </VirtualHost>
+```
+
+Before restarting httpd, we'll need to create the username/password file that the AuthUserFile directive refers to:
+```
+mkdir /usr/local/etc/shim  
+touch /usr/local/etc/shim/.userdb  
+htpasswd /usr/local/etc/shim/.userdb [desired username]  
+```
+
+The htpasswd line above creates an authorized user for creating and managing content on the site. You can make as many of these as you like, but Shim was really intended for a single user.
+
+***important: make sure Apache's MimeMagic feature is not in use, as least for your Shim virtual host. This module guesses how web files should be handled based on their contents. We want everything to be handled as a Mason script.***
+
+Restart Apache:
+
+`sudo systemctl restart httpd`
+
+`
 
 
 
