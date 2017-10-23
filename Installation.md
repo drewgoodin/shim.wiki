@@ -1,12 +1,6 @@
-Shim would probably be perfectly happy in other environments, but it is developed around Apache/mod_perl.
+### CentOS/RHEL or similar
 
-Here are some installation notes. This is definitely a work in progress, and will be continuously edited.
-
-### CentOS/Fedora/SciLi/RHEL
-
-This is what I'm most familiar with, and, at this point, what I can confidently write some documentation for.
-
-You'll need sudo privileges a server running one of the above distros, with a current version of **httpd** (Apache 2.4) installed and enabled.
+You'll need sudo privileges and a current version of **httpd** (Apache 2.4) installed and enabled.
 
 If **mod_perl** isn't already installed and enabled on your server, there's a quick and easy package for that.
 
@@ -90,6 +84,11 @@ Require valid-user
 
 </VirtualHost>
 ```
+
+You'll also need to create the Mason data directory. Per the Apache config, it'll be at /etc/httpd/mason. Make apache the owning group and make sure it can write to it:
+
+'sudo chown root:apache /etc/httpd/mason'
+'sudo chmod g+w /etc/httpd/mason'
 
 Before restarting httpd, we'll need to create the username/password file that the AuthUserFile directive refers to:
 ```
