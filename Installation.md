@@ -115,6 +115,8 @@ Restart Apache:
 
 `sudo systemctl restart httpd`
 
+You'll need to authenticate to create and edit content. To do this, just go to the "/logged-in" version of the site. For example, if Shim is installed on http://myblog.com, you can log in by visiting http://myblog.com/logged-in.
+
 
 
 
