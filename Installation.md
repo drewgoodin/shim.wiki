@@ -4,13 +4,13 @@ You'll need a few Perl modules:
 
 ---
 
-HTML::Mason
-URI::Encode
-Plack::Request
-Plack::Builder
-Plack::App::File
-DateTime
-Text::Markdown
+- HTML::Mason
+- URI::Encode
+- Plack::Request
+- Plack::Builder
+- Plack::App::File
+- DateTime
+- Text::Markdown
 
 ---
 
