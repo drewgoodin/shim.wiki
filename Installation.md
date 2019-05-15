@@ -1,4 +1,4 @@
-Shim is a pure (PSGI)[https://plackperl.org] blog platform.
+Shim is a pure [PSGI](https://plackperl.org) blog platform.
 
 You'll need a few Perl modules:
 
